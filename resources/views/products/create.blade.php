@@ -1,9 +1,11 @@
 <form action="/products" method="post">
-    <input type= "text" name ="name">
-    <input type = "number" name ="quality">
-    <textarea name= "discription"></textarea>
-    <input type ="submit" value = "Submit"  >
-
-        <a href = "/products"> Back to product</a>
+    @csrf
+    <input type="text" name="name" required>
+    <input type="number" name="quantity"  required>
+    
+    <textarea name="description" ></textarea>
+    
+    <input type="submit" value="Submit">
+    
+    <a href="/products">Back to products</a>
 </form>
-

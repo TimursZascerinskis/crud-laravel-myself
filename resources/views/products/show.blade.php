@@ -1,5 +1,9 @@
-<h1>{{ $product->name }}</h1>
-<p>Quantity: {{ $product->quantity }}</p>
-<p>Description: {{ $product->description }}</p>
+<ul>
+    <li>
+        <h1>{{ $SingleProduct->name }}</h1>
+        <p>Description: {{ $SingleProduct->description }}</p>
+        <p>Quantity: {{ $SingleProduct->quantity }}</p>
+    </li>
+</ul>
 
-<a href="{{ route('products.index') }}">Back to Products List</a>
+<a href="/products">Back to list</a>

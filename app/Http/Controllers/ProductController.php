@@ -21,20 +21,30 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+
+
         $data = [
             'name' => $request->name,
             'quantity' => $request->quantity,
-            'description' => $request->description,
+            'description' => $request->description ?? '',
         ];
-        $product = Product::create($data);
 
-        return redirect('/products'.$product->id.'/show');
+        Product::create($data);
+
+        return redirect('/products');
     }
 
     public function show($id)
     {
-        $product = Product::find($id);
+        $products = Product::find($id);
 
         return view('products.show', ['SingleProduct' => $products]);
+    }
+
+    public function destroy($id)
+    {
+        $product = Product::find($id);
+        $product-> delete();
+        return redirect('/products');
     }
 }
