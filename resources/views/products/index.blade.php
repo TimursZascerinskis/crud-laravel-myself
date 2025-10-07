@@ -8,6 +8,9 @@
         <a href = "/products/{{ $product->id }}/show">
             <button>Show</button>
         </a>
+        <a href = "/products/{{ $product->id }}/edit">
+            <button>Edit</button>
+        </a>
         <form action = "/products/{{ $product->id }}/delete" method="post">
             @csrf
             @method('DELETE')

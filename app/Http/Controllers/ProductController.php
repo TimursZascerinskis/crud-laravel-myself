@@ -22,7 +22,6 @@ class ProductController extends Controller
     public function store(Request $request)
     {
 
-
         $data = [
             'name' => $request->name,
             'quantity' => $request->quantity,
@@ -44,7 +43,28 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product = Product::find($id);
-        $product-> delete();
+        $product->delete();
+
+        return redirect('/products');
+    }
+
+    public function edit($id)
+    {
+        $products = Product::find($id);
+
+        return view('products.edit', ['SingleProduct' => $products]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $product = Product::find($id);
+        $updata = [
+            'name' => $request->name,
+            'quantity' => $request->quantity,
+            'description' => $request->description ?? '',
+        ];
+        $product->update($updata);
+
         return redirect('/products');
     }
 }
